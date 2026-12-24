@@ -1,0 +1,8 @@
+gametitle=The Sopranos - Road to Respect (NTSC-U) SLUS-21388 7C006C52
+
+[60 FPS]
+author=NotRob
+description=Unlocks 60 FPS and runs the game's simulation in 1/60 s steps so speed stays normal. If it can't hold 60, set EE Cycle Rate to 180% in the game's properties.
+patch=1,EE,001DD408,word,0000102D // 8C428020
+patch=1,EE,001FA690,word,3C013C88 // 3C013D08
+patch=1,EE,001FA700,word,3C013C88 // 3C013D08

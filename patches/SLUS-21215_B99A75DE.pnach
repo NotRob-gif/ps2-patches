@@ -1,0 +1,7 @@
+gametitle=The Warriors (NTSC-U) SLUS-21215 B99A75DE
+
+[60 FPS]
+author=PeterDelta, NotRob
+description=Sets the game's vsync interval from 2 to 1 (60 FPS). Turn it on before booting the game. If it can't hold 60, set EE Cycle Rate to 130% or higher in the game's properties.
+// Based on PeterDelta's patch for the European release, applied to the value the game loads at startup
+patch=1,EE,0050CDB0,word,00000001 // 00000002 vsync interval the game loads at startup

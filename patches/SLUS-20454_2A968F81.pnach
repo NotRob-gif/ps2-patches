@@ -1,0 +1,7 @@
+gametitle=Enter the Matrix (NTSC-U) SLUS-20454 2A968F81
+
+[60 FPS]
+author=NotRob
+description=Forces the game's own frame rate setting to 60 instead of dropping to 30. The engine scales its timing to this value so speed stays normal. If it can't hold 60, set EE Cycle Rate to 180% in the game's properties.
+patch=1,EE,001CC48C,word,3C014270 // 3C0141F0
+patch=1,EE,001CC464,word,3C014248 // 3C0141C8

@@ -1,0 +1,6 @@
+gametitle=Grand Theft Auto: San Andreas (NTSC-U) (v3.00) SLUS-20946 2C6BE434
+
+[Remove Heat Haze]
+author=NotRob
+description=Turns off the full-screen heat wave effect in hot, sunny weather. The underwater wobble and the shimmer over fires stay.
+patch=0,EE,205161A8,extended,10000007 // 45010007
