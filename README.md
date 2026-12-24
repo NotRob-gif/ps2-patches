@@ -43,6 +43,6 @@ The Wii version of Manhunt 2 makes you swing and shake the Remote during executi
 - **Gabominated:** found the [60 FPS fix for Final Fronts](https://github.com/Gabominated/PCSX2). I added the 50 Hz line. He also has his own 60 FPS patch for The Sopranos. I made mine separately, and one line came out the same.
 - Manhunt 2 credits are on [its page](manhunt-2/README.md#credits).
 
-Made with Ghidra, PCSX2, Dolphin, and Claude.
+Made by Jacob Borton with Ghidra, PCSX2, and Dolphin, with assistance from Claude.
 
 There are no game files here, only patches. You need your own copy of each game.
