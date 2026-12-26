@@ -1,0 +1,11 @@
+gametitle=Def Jam Vendetta (NTSC-U) SLUS-20639 4042248C
+
+// Compatibility copy from NotRob's local setup. Use one widescreen patch at a time.
+// Reference: https://github.com/PCSX2/pcsx2_patches/blob/main/patches/SLUS-20639_4042248C.pnach
+// Same two addresses and values as the bundled patch. This local variant uses word in place of extended.
+[Widescreen 16:9]
+author=Original author unlisted in PCSX2 patch collection
+description=Widens the view for 16:9 and switches PCSX2 to 16:9.
+gsaspectratio=16:9
+patch=1,EE,001A17B4,word,3C013F10 // 3C013F40
+patch=1,EE,00197BBC,word,3C013F22 // 3C013F00

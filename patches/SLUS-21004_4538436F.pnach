@@ -1,0 +1,40 @@
+gametitle=Def Jam - Fight for NY (NTSC-U) SLUS-21004 4538436F
+
+// Compatibility copy from NotRob's local setup. Use one widescreen patch at a time.
+// Reference: https://github.com/PCSX2/pcsx2_patches/blob/main/patches/SLUS-21004_4538436F.pnach
+// All 31 writes match the bundled patch. The comments record the previous values.
+[Widescreen 16:9]
+author=Original author unlisted in PCSX2 patch collection
+description=Renders the game in 16:9 instead of 4:3 and switches PCSX2 to 16:9.
+gsaspectratio=16:9
+patch=1,EE,00361A34,word,10A20016 // 10A20015
+patch=1,EE,00361A64,word,3C013FAB // 3C013FAA
+patch=1,EE,00361A68,word,44810800 // 3421AAAB
+patch=1,EE,00361A6C,word,46010002 // 44810800
+patch=1,EE,00361A70,word,E4C00000 // E4C00000
+patch=1,EE,00361A74,word,46010842 // E4E10000
+patch=1,EE,00361A78,word,E4E10000 // C480001C
+patch=1,EE,00361A7C,word,C480001C // E5000000
+patch=1,EE,00361A80,word,E5000000 // C4810024
+patch=1,EE,00361A84,word,C4810024 // 03E00008
+patch=1,EE,00361A88,word,03E00008 // E5210000
+patch=1,EE,00361A8C,word,E5210000 // C4800010
+patch=1,EE,00361A90,word,C4800010 // 3C013FE3
+patch=1,EE,00361A94,word,3C013FAB // 34218E39
+patch=1,EE,00361A98,word,44810800 // 44810800
+patch=1,EE,00361A9C,word,00000000 // E4C00000
+patch=1,EE,00361AA0,word,46010842 // E4E10000
+patch=1,EE,00361AA4,word,E4C00000 // 3C013E80
+patch=1,EE,00361AA8,word,E4E10000 // 44811800
+patch=1,EE,00361AAC,word,3C013E80 // C4820024
+patch=1,EE,00361AB0,word,44811800 // 3C013F00
+patch=1,EE,00361AB4,word,C4820024 // 44810000
+patch=1,EE,00361AB8,word,3C013F00 // 46031082
+patch=1,EE,00361ABC,word,44810000 // C481001C
+patch=1,EE,00361AC0,word,46031082 // 46001002
+patch=1,EE,00361AC4,word,C481001C // 46000840
+patch=1,EE,00361AC8,word,46001002 // E5010000
+patch=1,EE,00361ACC,word,E5010000 // C4800024
+patch=1,EE,00361AD0,word,C4800024 // 46020001
+patch=1,EE,00361AD4,word,03E00008 // 03E00008
+patch=1,EE,00361AD8,word,E5200000 // E5200000
