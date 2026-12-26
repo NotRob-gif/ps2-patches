@@ -1,6 +1,12 @@
 # Manhunt 2
 
-Everything I've made for Manhunt 2: patches for the PS2 version, patches for the Wii version, and the script that builds my modded PS2 disc (the AO Mod).
+I adapted Wii motion controls and rebuilt the PC-style episode scoring system for the US PS2 release. The [PCSX2 patch](../patches/SLUS-21613_3B0ADBEF.pnach) contains the MIPS code. The [disc builder](Build-AO-ISO.ps1) installs the converted animations and menu data from a local build. I also maintain [six Dolphin patches](#wii-patches) for the Wii release.
+
+| Component | How it works |
+| --- | --- |
+| Motion input | 99 animation sequences map to 269 right-stick actions. Two hooks handle timing and HUD drawing. |
+| Episode scoring | A frame hook tracks the run. A menu hook shows the results once before the save prompt. |
+| Disc layout | The builder verifies input hashes, relocates files that grew and updates their entries in the disc's file table. |
 
 ## PS2 patches
 
@@ -50,9 +56,15 @@ The whole thing is about 730 MIPS instructions sitting in unused memory, connect
 
 ## Score screen
 
-The PS2 version doesn't have the PC version's scoring, so I rebuilt it. It counts hasty, violent, gruesome, jump, and environmental executions, tracks your time, and shows 1 to 5 stars before the save screen. The star targets and par times are my own estimates, and you can edit them in the patch file.
+I built a results page for the PS2 release using two hooks. `ScoreFrame` tracks time and execution counts. `PageRedirect` shows the [custom menu page](score-screen-page.txt) once at episode completion, then hands control back to the save screen. I tested that sequence in PCSX2 and adjusted the layout in AO Mod v3.4.
 
-[`score-screen-page.txt`](score-screen-page.txt) is the menu page I added for it.
+| Execution type | Hasty | Violent | Gruesome | Jump | Environmental |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Style points | 4 | 5 | 6 | 5 | 6 |
+
+The total earns up to three style stars against an episode-specific target. Beating the par time earns one more, and Insane difficulty earns another. The display ranges from one to five stars. Pausing stops the timer. Restarting from a checkpoint rolls back the later kills but keeps the elapsed time.
+
+The targets and par times are my own estimates. I kept them in an editable table in the [patch](../patches/SLUS-21613_3B0ADBEF.pnach). The score screen needs the extra menu page and text in the v3.4 disc build.
 
 ## AO Mod
 
@@ -82,6 +94,8 @@ Known problems:
 2. In Dolphin, right-click the game, pick **Properties**, then **Patches**, and tick what you want.
 
 ## Credits
+
+Jacob Borton developed and play-tested the mod with assistance from Claude. OpenAI Codex helped document the implementation.
 
 - **[ConnorrrGaming](https://github.com/ConnorrrGaming/Manhunt_2_AO_Edition_For_Wii):** made the AO Edition for Wii. Head Explosions is the same change, redone for the PS2 and the US Wii version.
 - **sm98:** made the Wii cheat code that No Execution Filter is based on.
